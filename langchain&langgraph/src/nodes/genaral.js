@@ -1,4 +1,4 @@
-import llm from "../config/llm";
+import llm from "../config/llm.js";
 
 export const genaralNode = (state) => {
     const result = llm.invoke({

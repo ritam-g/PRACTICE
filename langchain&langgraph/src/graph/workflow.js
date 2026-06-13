@@ -1,7 +1,7 @@
 import { Annotation, START, END, StateGraph } from "@langchain/langgraph";
-import { classifierNode } from "../nodes/classifier";
-import { genaralNode } from "../nodes/genaral";
-import { mathNode } from "../nodes/math";
+import { classifierNode } from "../nodes/classifier.js";
+import { genaralNode } from "../nodes/genaral.js";
+import { mathNode } from "../nodes/math.js";
 
 
 const state = Annotation.Root({
