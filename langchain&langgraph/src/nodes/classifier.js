@@ -1,5 +1,5 @@
 export const classifierNode = (state) => {
-    const question = state.question.toString()
+    const question = state.question || "";
 
     const hasMath =
         /[0-9]/.test(question) ||
@@ -10,6 +10,6 @@ export const classifierNode = (state) => {
         question.includes("calculate");
 
     return {
-        question: hasMath ? "Math" : "general"
-    }
-}
+        category: hasMath ? "math" : "general"
+    };
+};

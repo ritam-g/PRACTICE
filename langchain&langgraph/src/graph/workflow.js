@@ -1,33 +1,31 @@
 import { Annotation, START, END, StateGraph } from "@langchain/langgraph";
 import { classifierNode } from "../nodes/classifier.js";
-import { genaralNode } from "../nodes/genaral.js";
+import { generalNode } from "../nodes/general.js";
 import { mathNode } from "../nodes/math.js";
 
-
 const state = Annotation.Root({
-    Question: Annotation,
-    Catagorey: Annotation,
+    question: Annotation,
+    category: Annotation,
     answer: Annotation
-})
-
+});
 
 const graph = new StateGraph(state)
     .addNode("classifier", classifierNode)
-    .addNode("genaralNode", genaralNode)
+    .addNode("generalNode", generalNode)
     .addNode("mathNode", mathNode)
     .addEdge(START, "classifier")
     .addConditionalEdges("classifier",
-        state => state.Catagorey,
+        (state) => state.category,
         {
-            Math: "mathNode",
-            general: "genaralNode"
+            math: "mathNode",
+            general: "generalNode"
         }
     )
-    .addEdge("genaralNode", END)
-    .addEdge("mathNode", END)
+    .addEdge("generalNode", END)
+    .addEdge("mathNode", END);
 
+const app = graph.compile();
 
 export const workflow = async (userInput) => {
-    const app = graph.compile();
-    return await app.invoke(userInput);
+    return await app.invoke({ question: userInput });
 };
